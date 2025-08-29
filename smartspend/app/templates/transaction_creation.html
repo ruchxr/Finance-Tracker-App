@@ -1,0 +1,54 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="dashboard-container">
+    <div class="back">
+        <a href="{{ url_for('home.home') }}">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" height="25" width="25" class="back-icon">
+            <path d="M32 0 L0 32 L32 64" fill="none" stroke="white" stroke-width="5"/>
+          </svg>
+          <span class="back-text">Back</span>
+        </a>
+      </div>      
+        <!-- User Info Card -->
+    <div class="register-container">
+        <div class="form-box">
+            <h2>Add a new transaction</h2>
+            <form method="POST" action="{{url_for('transactions.create_transaction', is_logged_in = True)}}">
+                {{form.hidden_tag()}}
+                {% if form %}
+                    <div class="form-group">
+                        {{ form.type.label(class="form-label") }}
+                        {{ form.type(class="form-control") }}
+                    </div>
+
+                    <div class="form-group">
+                        {{ form.amount.label(class="form-label") }}
+                        {{ form.amount(class="form-control") }}
+                    </div>
+            
+
+                    <div class="form-group">
+                        {{ form.category.label(class="form-label") }}
+                        {{ form.category(class="form-control") }}
+                    </div>
+
+
+                    <div class="form-group">
+                        {{ form.account.label(class="form-label") }}
+                        {{ form.account(class="form-control") }}
+                    </div>
+
+                    <div class="form-group">
+                        {{ form.description.label(class="form-label fw-bold") }}
+                        {{ form.description(class="form-control") }}
+                    </div>
+
+                    <div class="form-group">
+                        <button type="submit">{{ form.submit(class="btn-submit") }}</button>
+                    </div>
+                {% endif %}
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

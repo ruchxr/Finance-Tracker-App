@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>SmartSpend — Dashboard</title>
+
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="{{url_for('static', filename='styles.css')}}" />
+
+  <!-- Optional small icon -->
+  <link rel="icon" href="data:;base64,iVBORw0KGgo=">
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <div class="logo"><img src="../static/img/laptop-analysis.png" class="icon"></div>
+        <div class="brand-text">
+          <div class="title"><a href="{{url_for('home.home')}}" style="text-decoration: none;color:white">SmartSpend</a></div>
+          <div class="subtitle">Personal Finance</div>
+        </div>
+      </div>
+
+      <div class="top-actions">
+        
+
+        {% if is_logged_in == True %}
+        <div class="user">
+            <div class="auth-links">
+              <div class="username"><a href="{{url_for('user_details.user_details')}}" class="username">{{user.name}}</a></div>
+              <div class="separator">|</div>
+              <div class="logout"><a href="{{url_for('auth.logout')}}" class="logout">Logout</a></div>
+            </div>
+          </div>
+        {% else %}
+        <div class="user">
+          <div class="auth-links">
+            <div class="login"><a href="{{url_for('auth.login')}}" class="login">Login</a></div>
+            <div class="separator">|</div>
+            <div class="register"><a href="{{url_for('auth.register')}}" class="register">Register</a></div>
+          </div>
+        </div>
+        {% endif %}
+      </div>
+    </header>
+    {% block content %}
+        <main class="container">
+        <!-- Left column -->
+        <section class="left-col">
+            <div class="cards">
+            <article class="card balance">
+                <div class="card-head">Total Balance</div>
+                <div class="card-value">₹ <span id="total-balance">12,450.00</span></div>
+                <div class="card-meta">Updated 2 hours ago</div>
+            </article>
+
+            <article class="card monthly">
+                <div class="card-head">This Month</div>
+                <div class="card-value">Spent ₹ <span id="month-spend">8,230</span></div>
+                <div class="card-meta">Budget remaining: ₹ 4,770</div>
+            </article>
+
+            <article class="card budgets">
+                <div class="card-head">Active Budgets</div>
+                <div class="card-list">
+                <div class="budget-item">
+                    <div class="label">Groceries</div>
+                    <div class="progress">
+                    <div class="bar" style="width:46%"></div>
+                    </div>
+                    <div class="amount">₹2300/5000</div>
+                </div>
+
+                <div class="budget-item">
+                    <div class="label">Transport</div>
+                    <div class="progress">
+                    <div class="bar" style="width:78%"></div>
+                    </div>
+                    <div class="amount">₹390/500</div>
+                </div>
+                </div>
+            </article>
+            </div>
+
+            <div class="section">
+            <h3>Transactions</h3>
+            <div class="table-wrap">
+                <table class="transactions-table">
+                <thead>
+                    <tr>
+                    <th>Date</th>
+                    <th>Merchant</th>
+                    <th>Category</th>
+                    <th>Account</th>
+                    <th class="amount-col">Amount</th>
+                    </tr>
+                </thead>
+                <tbody id="tx-body">
+                    <tr>
+                    <td>2025-08-25</td>
+                    <td>Starbucks</td>
+                    <td>Food</td>
+                    <td>Wallet</td>
+                    <td class="amount-col negative">- ₹ 425.00</td>
+                    </tr>
+                    <tr>
+                    <td>2025-08-22</td>
+                    <td>Salary</td>
+                    <td>Income</td>
+                    <td>Salary Account</td>
+                    <td class="amount-col positive">+ ₹ 40,000.00</td>
+                    </tr>
+                    <tr>
+                    <td>2025-08-21</td>
+                    <td>Amazon</td>
+                    <td>Shopping</td>
+                    <td>Card</td>
+                    <td class="amount-col negative">- ₹ 1,299.00</td>
+                    </tr>
+                </tbody>
+                </table>
+            </div>
+            </div>
+        </section>
+
+        <!-- Right column -->
+        <aside class="right-col">
+            <div class="section small">
+            <h4>Quick Actions</h4>
+            <div class="quick-actions">
+                <button class="btn primary">Add Transaction</button>
+                <button class="btn">Import CSV</button>
+                <button class="btn muted">Create Budget</button>
+            </div>
+            </div>
+
+            <div class="section">
+            <h4>Spending (Last 30 days)</h4>
+            <div class="chart-placeholder">
+                <!-- Put your chart canvas here (Chart.js / Recharts) -->
+                <div class="chart-ghost">[ Chart Placeholder ]</div>
+            </div>
+            </div>
+
+            <div class="section">
+            <h4>Alerts</h4>
+            <ul class="alerts">
+                <li class="alert warn">You are at 78% of Transport budget.</li>
+                <li class="alert info">Electricity bill due in 3 days.</li>
+            </ul>
+            </div>
+
+            <div class="section">
+            <h4>Accounts</h4>
+            <ul class="accounts-list">
+                <li>Salary Account — ₹ 90,000</li>
+                <li>Card — ₹ -12,400</li>
+                <li>Wallet — ₹ 2,450</li>
+            </ul>
+            </div>
+        </aside>
+        </main>
+    {% endblock %}
+    <footer class="footer">
+      <div>© SmartSpend • Built with Flask</div>
+      <div class="small">Theme: Dark • UI: Minimal</div>
+    </footer>
+  </div>
+
+  <!-- Optional tiny script to make UI interactive (replace with real API calls) -->
+  <script>
+    // Example: fill dynamic balance (in real app fetch from API)
+    // document.getElementById('total-balance').textContent = '12,450.00';
+  </script>
+</body>
+</html>

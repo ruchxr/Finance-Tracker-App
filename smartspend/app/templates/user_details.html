@@ -1,0 +1,90 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<div class="dashboard-container">
+
+  <!-- User Info Card -->
+  <section class="user-info card">
+    <h2 class="card-title">👤 Profile</h2>
+    <p><strong>Username:</strong> {{ user.name }}</p>
+    <p><strong>Email:</strong> {{ user.email }}</p>
+  </section>
+
+  <!-- Accounts Section -->
+  <section class="accounts-section card">
+    <div class="section-header">
+      <h2 class="card-title">💳 My Accounts</h2>
+      <a href="{{url_for('accounts.create_account', is_logged_in = True)}}" class="btn primary">+ Add Account</a>
+    </div>
+    {% if accounts %}
+      <div class="grid">
+        {% for account in accounts %}
+        <div class="item-card">
+          <h3>{{ account.name }} <span class="badge">{{ account.type }}</span></h3>
+          <p><strong>Balance:</strong> ₹{{ account.current_balance }}</p>
+          <p class="meta">Created: {{ account.created_at.strftime('%Y-%m-%d') }}</p>
+        </div>
+        {% endfor %}
+      </div>
+    {% else %}
+      <p class="muted">No accounts created yet.</p>
+    {% endif %}
+  </section>
+
+  <!-- Budgets Section -->
+  <section class="budgets-section card">
+    <div class="section-header">
+      <h2 class="card-title">📊 My Budgets</h2>
+      <a href="{{url_for('budgets.create_budget', is_logged_in = True)}}" class="btn primary">+ Create Budget</a>
+    </div>
+    {% if budgets %}
+      <div class="grid">
+        {% for budget in budgets %}
+        <div class="item-card">
+          <h3>{{ budget.category }}</h3>
+          <p><strong>Limit:</strong> ₹{{ budget.limit }}</p>
+          <p><strong>Spent:</strong> ₹{{ budget.spent }}</p>
+          <p class="meta">Created: {{ budget.created_at.strftime('%Y-%m-%d') }}</p>
+        </div>
+        {% endfor %}
+      </div>
+    {% else %}
+      <p class="muted">No budgets created yet.</p>
+    {% endif %}
+  </section>
+
+  <!-- Transactions Section -->
+  <section class="transactions-section card">
+    <div class="section-header">
+      <h2 class="card-title">📜 My Transactions</h2>
+      <a href="{{url_for('transactions.create_transaction', is_logged_in = True)}}" class="btn primary">+ Add Transaction</a>
+    </div>
+    {% if transactions %}
+      <table class="transactions-table">
+        <thead>
+          <tr>
+            <th>Type</th>
+            <th>Amount</th>
+            <th>Description</th>
+            <th>Category</th>
+            <th>Date</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for tx in transactions %}
+          <tr>
+            <td>{{ tx.type }}</td>
+            <td>₹{{ tx.amount }}</td>
+            <td>{{ tx.description }}</td>
+            <td>{{ tx.category }}</td>
+            <td>{{ tx.created_at.strftime('%Y-%m-%d') }}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    {% else %}
+      <p class="muted">No transactions recorded yet.</p>
+    {% endif %}
+  </section>
+</div>
+{% endblock %}

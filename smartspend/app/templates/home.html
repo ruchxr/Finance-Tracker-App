@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>SmartSpend — Dashboard</title>
+
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="{{url_for('static', filename='styles.css')}}" />
+
+  <!-- Optional small icon -->
+  <link rel="icon" href="data:;base64,iVBORw0KGgo=">
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <div class="logo"><img src="../static/img/laptop-analysis.png" class="icon"></div>
+        <div class="brand-text">
+          <div class="title">SmartSpend</div>
+          <div class="subtitle">Personal Finance</div>
+        </div>
+      </div>
+
+      <div class="top-actions">
+        
+
+        {% if is_logged_in == True %}
+          <div class="user">
+            <div class="auth-links">
+              <div class="username"><a href="{{url_for('user_details.user_details')}}" class="username">{{user.name}}</a></div>
+              <div class="separator">|</div>
+              <div class="logout"><a href="{{url_for('auth.logout')}}" class="logout">Logout</a></div>
+            </div>
+          </div>
+        {% else %}
+        <div class="user">
+          <div class="auth-links">
+            <div class="login"><a href="{{url_for('auth.login')}}" class="login">Login</a></div>
+            <div class="separator">|</div>
+            <div class="register"><a href="{{url_for('auth.register')}}" class="register">Register</a></div>
+          </div>
+        </div>
+        {% endif %}
+      </div>
+    </header>
+
+    <main class="container">
+      <!-- Left column -->
+      <section class="left-col">
+        <div class="cards">
+          <article class="card balance">
+            <div class="card-head">Total Balance</div>
+            <div class="card-value">₹ <span id="total-balance">{{total_balance}}</span></div>
+            <div class="card-meta">Updated 2 hours ago</div>
+          </article>
+
+          <article class="card monthly">
+            <div class="card-head">This Month</div>
+            <div class="card-value">Spent ₹ <span id="month-spend">{{spent_in_month}}</span></div>
+            <div class="card-meta">Total budget remaining: ₹ {{budget_this_month - spent_in_month}}</div>
+          </article>
+
+          <article class="card budgets">
+            <div class="card-head"><a href="{{url_for('user_details.user_details', is_logged_in = True, user = user)}}" style="text-decoration: none;color:var(--muted)">Active Budgets</a></div>
+            <div class="card-list">
+              {% if active_budgets %}
+                {% for budget in active_budgets %}
+                <div class="budget-item">
+                  <div class="label">{{budget.category}}</div>
+                  <div class="progress">
+                    <div class="bar" style="width:46%"></div>
+                  </div>
+                  <div class="amount">₹{{budget.spent}}/{{budget.limit}}</div>
+                </div>
+                {% endfor %}
+              {% else %}
+              <div class="budget-item">
+                <h2>No active budget</h2>
+                <br>
+                <h3><a href="{{url_for('budgets.create_budget')}}" style="text-decoration: none;color:rgb(125, 255, 255)">Add budget</a></h3>
+              </div>
+              {% endif %}
+            </div>
+          </article>
+        </div>
+
+        <div class="section">
+          <h3>Transactions</h3>
+          <div class="table-wrap">
+            <table class="transactions-table">
+              <thead>
+                <tr>
+                  <th>Date</th>
+                  <th>Merchant</th>
+                  <th>Category</th>
+                  <th>Account</th>
+                  <th class="amount-col">Amount</th>
+                </tr>
+              </thead>
+              <br>
+              {% if all_transactions %}
+              <tbody id="tx-body">
+                  {% for t in all_transactions %}
+                  <tr>
+                    <td>{{ t.created_at }}</td>
+                    <td>{{ t.type }}</td>
+                    <td>{{ t.category }}</td>
+                    <td>{{ t.description }}</td>
+                    <td class="amount-col {% if t.type == 'Income' %}income{% else %}expense{% endif %}">
+                      {{ t.amount }}
+                    </td>
+                  </tr>
+                  {% endfor %}
+              </tbody>
+              {% else %}
+                <h1>No transactions to track currently</h1>
+              {% endif %}
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- Right column -->
+      <aside class="right-col">
+        <div class="section small">
+          <h4>Quick Actions</h4>
+          <div class="quick-actions">
+            <button class="btn primary"><a href="{{url_for('transactions.create_transaction')}}" style="text-decoration: none;color:black;font-size:medium">Add Transaction</a></button>
+            <button class="btn muted" style="border: 1px solid var(--muted); "><a href="{{url_for('budgets.create_budget')}}" style="text-decoration: none;color:rgb(139, 139, 139)">Create Budget</a></button>
+          </div>
+        </div>
+
+        <!-- <div class="section">
+          <h4>Spending (Last 30 days)</h4>
+          <div class="chart-placeholder">
+            <div class="chart-ghost">[ Chart Placeholder ]</div>
+          </div>
+        </div> -->
+
+        <div class="section">
+          <div class="cards">
+            <article class="card balance">
+              <div class="card-head"><h4>Alerts</h4></div>
+              {% if alerts %}
+                <ul class="alerts">
+                  {% for alert in alerts %}
+                    <li class="alert warn"><div class="card-value" style="font-size: medium;">You are at {{alert["percentage"]}}% of {{alert["category"]}} budget.</div></li>
+                  {% endfor %}
+                </ul>
+                {% else %}
+                  <br>
+                  <h4>Your finances are under the budget. Good going!</h4>
+               {% endif %}
+            </article>
+          </div>
+
+        <div class="section">
+          <div class="cards">
+            <article class="card balance">
+              <div class="card-head"><h4>Accounts</h4></div>
+                {% if accounts %}
+                <ul class="accounts-list">
+                  {% for account in accounts %}
+                    <li>{{account.name}} — ₹ {{account.current_balance}}</li>
+                  {% endfor %}
+                </ul>
+                {% else %}
+                  <h4>No accounts added.</h4>
+                  <br><h5><a href="{{url_for('accounts.create_account')}}" style="text-decoration: none;color:rgb(145, 248, 255)">Add account</a></h5>
+                {% endif %}
+              </article>
+            </div>
+        </div>
+      </aside>
+    </main>
+
+    <footer class="footer">
+      <div>© SmartSpend • Built with Flask</div>
+      <div class="small">Theme: Dark • UI: Minimal</div>
+    </footer>
+  </div>
+
+  <!-- Optional tiny script to make UI interactive (replace with real API calls) -->
+  <script>
+    // Example: fill dynamic balance (in real app fetch from API)
+    // document.getElementById('total-balance').textContent = '12,450.00';
+  </script>
+  <style>
+    .amount-col.income { color: green; }
+    .amount-col.expense { color: red; }
+  </style>
+</body>
+</html>
