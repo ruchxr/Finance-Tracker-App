@@ -17,6 +17,7 @@
 <body>
   <div class="app">
     <header class="topbar">
+      <!-- Left: Brand -->
       <div class="brand">
         <div class="logo"><img src="../static/img/laptop-analysis.png" class="icon"></div>
         <div class="brand-text">
@@ -24,30 +25,36 @@
           <div class="subtitle">Personal Finance</div>
         </div>
       </div>
-
+    
+      <!-- Center: Quote -->
+      <div class="nav-quote">
+        <p style="font-size: medium;">{{quote}}</p>
+      </div>
+    
+      <!-- Right: Actions -->
       <div class="top-actions">
-        
-
-        {% if is_logged_in == True %}
+        {% if is_logged_in %}
           <div class="user">
             <div class="auth-links">
               <div class="username"><a href="{{url_for('user_details.user_details')}}" class="username">{{user.name}}</a></div>
+              <div class="separator">|</div>
+              <div class="dashboard"><a href="{{url_for('dashboards.create_dashboard', user=user, is_logged_in = True)}}" class="dashboard">Dashboard</a></div>
               <div class="separator">|</div>
               <div class="logout"><a href="{{url_for('auth.logout')}}" class="logout">Logout</a></div>
             </div>
           </div>
         {% else %}
-        <div class="user">
-          <div class="auth-links">
-            <div class="login"><a href="{{url_for('auth.login')}}" class="login">Login</a></div>
-            <div class="separator">|</div>
-            <div class="register"><a href="{{url_for('auth.register')}}" class="register">Register</a></div>
+          <div class="user">
+            <div class="auth-links">
+              <div class="login"><a href="{{url_for('auth.login')}}" class="login">Login</a></div>
+              <div class="separator">|</div>
+              <div class="register"><a href="{{url_for('auth.register')}}" class="register">Register</a></div>
+            </div>
           </div>
-        </div>
         {% endif %}
       </div>
     </header>
-
+    
     <main class="container">
       <!-- Left column -->
       <section class="left-col">
@@ -89,7 +96,7 @@
         </div>
 
         <div class="section">
-          <h3>Transactions</h3>
+          <h3>Recent Transactions</h3>
           <div class="table-wrap">
             <table class="transactions-table">
               <thead>
@@ -120,6 +127,11 @@
                 <h1>No transactions to track currently</h1>
               {% endif %}
             </table>
+            {% if len_all_transactions >= 3 %}
+            <div class="more-transactions" style="text-align: center;margin-top: 9px;">
+                <p><a href="{{url_for('transactions.all_transactions')}}" style="text-decoration: none;color:rgb(157, 250, 250)">Show more transactions</a></p>
+            </div>
+            {% endif %}
           </div>
         </div>
       </section>
@@ -161,7 +173,12 @@
         <div class="section">
           <div class="cards">
             <article class="card balance">
-              <div class="card-head"><h4>Accounts</h4></div>
+              <div class="card-head">
+                <h4>Accounts</h4>
+                <div class="btn account" style="border: 0px;">
+                  <a href="{{url_for('accounts.create_account', user=user, is_logged_in=True)}}">+</a>
+                </div>
+              </div>                
                 {% if accounts %}
                 <ul class="accounts-list">
                   {% for account in accounts %}

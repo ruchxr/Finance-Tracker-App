@@ -9,6 +9,22 @@ from app.models.user import User
 
 transactions_bp = Blueprint("transactions", __name__, url_prefix='/transactions')
 
+@transactions_bp.route('/all_transactions', methods = ['GET', 'POST'])
+@jwt_required()
+def all_transactions():
+    user_id = int(get_jwt_identity())
+    user = User.query.filter_by(id = user_id).first()
+    
+    page = request.args.get('page', 1, type=int)
+    
+    transactions = Transaction.query.filter_by(user_id = user_id)\
+                                    .order_by(Transaction.created_at.desc())\
+                                    .paginate(page=page, per_page=5)
+    
+    return render_template('all_transactions.html', 
+                           user = user, 
+                           is_logged_in = True,
+                           transactions = transactions)
 
 @transactions_bp.route('/', methods=['GET', 'POST'])
 @jwt_required()
@@ -70,28 +86,3 @@ def create_transaction():
         return redirect(url_for('user_details.user_details'))
 
     return render_template('transaction_creation.html', form=form, is_logged_in = True, user = user)
-
-@transactions_bp.route('/list', methods=['GET'])
-@jwt_required()
-def list_transactions():
-    user_id = int(get_jwt_identity())
-    transactions = (
-        Transaction.query
-        .filter_by(user_id=user_id)
-        .order_by(Transaction.created_at.desc())
-        .limit(100)
-        .all()
-    )
-
-    return jsonify([
-        {
-            "id": t.id,
-            "type": t.type,
-            "amount": t.amount,
-            "description": t.description,
-            "account_id": t.account_id,
-            "budget_id": t.budget_id,
-            "posted_at": t.created_at
-        }
-        for t in transactions
-    ])

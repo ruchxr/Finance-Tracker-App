@@ -1,0 +1,66 @@
+{% extends 'base.html' %}
+{% block content %}
+<style>
+  body {
+    background-color: black; /* Full black background */
+    color: white; /* Default text white */
+    margin: 0;
+    padding: 0;
+  }
+
+  .dashboard_existing {
+    padding: 0px 20px 20px 20px;
+  }
+
+  /* Grid layout */
+  .charts-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr); /* two columns for top row */
+    grid-template-rows: auto auto;         /* two rows */
+    gap: 20px;
+  }
+
+  /* Each chart styling */
+  .chart-container {
+    background-color: #111;       /* slightly lighter than black */
+    border-radius: 12px;
+    padding: 15px;
+    box-shadow: 0 0 15px rgba(167, 216, 245, 0.2); /* subtle glow */
+  }
+
+  /* Make the bar chart span across both columns */
+  .chart-container-bar {
+    grid-column: span 2;  /* takes full width */
+  }
+
+  h2 {
+    color: #a7d8f5;
+    text-align: center;
+    margin-bottom: 20px;
+  }
+</style>
+
+<div class="dashboard_existing">
+    <div class="container-for-new">
+        <h3 class="go-back"><a href="{{url_for('home.home')}}">Go Back</a></h3>
+        <h1 class="dashboard-title">Dashboard</h1>
+    </div>    
+
+  <div class="charts-grid">
+    <!-- Top left: Donut (Income vs Expense) -->
+    <div class="chart-container">
+      {{ chart_html|safe }}
+    </div>
+
+    <!-- Top right: Donut (Categories) -->
+    <div class="chart-container">
+      {{ category_chart_html|safe }}
+    </div>
+
+    <!-- Bottom row: Bar (Budget vs Spent) -->
+    <div class="chart-container chart-container-bar">
+      {{ budget_chart_html|safe }}
+    </div>
+  </div>
+</div>
+{% endblock %}

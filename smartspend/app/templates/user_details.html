@@ -82,6 +82,9 @@
           {% endfor %}
         </tbody>
       </table>
+      <div class="show-more container" style="padding: 5px 0px 5px 0px;text-align: center;">
+        <a href="{{url_for('transactions.all_transactions')}}" style="text-decoration: none;color:rgb(159, 229, 255)">Show all transactions</a>
+    </div>
     {% else %}
       <p class="muted">No transactions recorded yet.</p>
     {% endif %}

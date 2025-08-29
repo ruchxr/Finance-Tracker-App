@@ -1,0 +1,53 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<div class="dashboard-container">
+
+  <!-- Transactions Section -->
+  <section class="transactions-section card">
+    <div class="section-header">
+      <h2 class="card-title" style="font-size: large;">My Transactions</h2>
+      <a href="{{url_for('transactions.create_transaction', is_logged_in=True)}}" class="btn primary">+ Add Transaction</a>
+    </div>
+
+    {% if transactions %}
+      <div class="transactions-list">
+        {% for tx in transactions %}
+        <div class="transaction-card {% if tx.type == 'Income' %}income{% else %}expense{% endif %}">
+          <div class="tx-main">
+            <span class="tx-type">{{ tx.type }}</span>
+            <span class="tx-amount">₹{{ tx.amount }}</span>
+          </div>
+          <div class="tx-meta">
+            <span>{{ tx.description }}</span> • 
+            <span>{{ tx.category }}</span> • 
+            <span style="color: aliceblue;">{{ tx.created_at.strftime('%Y-%m-%d') }}</span>
+          </div>
+        </div>
+        {% endfor %}
+      </div>
+    {% else %}
+      <p class="muted">No transactions recorded yet.</p>
+    {% endif %}
+  </section>
+</div>
+<div class="pagination-container">
+    <div class="go-back">
+        <a href="{{url_for('home.home')}}">Go Back</a>
+    </div>
+    <div class="pagination">
+        {% for page_num in transactions.iter_pages(left_edge=1, right_edge=1, left_current=1, right_current=2) %}
+            {% if page_num %}
+                {% if page_num == transactions.page %}
+                    <span class="active">{{page_num}}</span>
+                {% else %}
+                    <a href="{{url_for('transactions.all_transactions', page = page_num)}}">{{page_num}}</a>
+                {% endif %}
+            {% else %}
+                <span class="ellipsis">...</span>
+            {% endif %}
+        {% endfor %}
+    </div>
+</div>
+
+{% endblock %}

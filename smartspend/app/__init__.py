@@ -7,8 +7,11 @@ from routes.transactions import transactions_bp
 from routes.reports import reports_bp
 from routes.user_details import user_details_bp
 from routes.home import home_bp
+from routes.dashboards import dashboard_bp
 from .extensions import db, migrate, jwt
 from .models import transaction, user, account, token_blocklist
+import dash
+from dash import dcc, html
 
 def create_app():
     app = Flask(__name__, template_folder='templates')
@@ -25,5 +28,6 @@ def create_app():
     app.register_blueprint(reports_bp)
     app.register_blueprint(home_bp)
     app.register_blueprint(user_details_bp)
+    app.register_blueprint(dashboard_bp)
     
     return app

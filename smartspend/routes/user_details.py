@@ -17,7 +17,7 @@ def user_details():
     if user:
         accounts = Account.query.filter_by(user_id = user_id).all()
         budgets = Budget.query.filter_by(user_id = user_id).all()
-        transactions = Transaction.query.filter_by(user_id = user_id).all()
+        transactions = Transaction.query.filter_by(user_id = user_id).order_by(Transaction.created_at.desc()).limit(2)
         
         return render_template('user_details.html', user = user, 
                                                     accounts = accounts, 

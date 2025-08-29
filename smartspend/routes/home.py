@@ -6,6 +6,7 @@ from datetime import datetime
 from app.models.transaction import Transaction
 from app.models.budget import Budget
 from app.utils.alerts import check_budget_alert
+from app.utils.quotes import generate_quote
 
 home_bp = Blueprint('home', __name__, url_prefix='/')
 
@@ -35,9 +36,10 @@ def home():
     
     budget_this_month = sum(b.limit for b in monthly_budget) if monthly_budget else 0.0
     
-    all_transactions = Transaction.query.filter(Transaction.user_id == user.id).all()
+    all_transactions = Transaction.query.filter(Transaction.user_id == user.id).limit(5)
     
     alerts = check_budget_alert(user_id)
+    random_quote = generate_quote()
     
     if user:
         return render_template('home.html', 
@@ -49,6 +51,8 @@ def home():
                                budget_this_month = budget_this_month,
                                all_transactions = all_transactions,
                                accounts = accounts,
-                               alerts = alerts if len(alerts) > 0 else None)
+                               alerts = alerts if len(alerts) > 0 else None,
+                               quote = random_quote,
+                               len_all_transactions = 7)
     else:
         return redirect(url_for('auth.login'))

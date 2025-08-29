@@ -17,10 +17,6 @@ class RegistrationForm(FlaskForm):
         if " " in name.data:
             raise ValidationError("Username cannot contain spaces.")
         
-        user = User.query.filter_by(name = name.data).first()
-        if user:
-            raise ValidationError("Username already exists. Please choose a different one")
-        
         
 
     

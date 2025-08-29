@@ -28,12 +28,31 @@
   
   /* App layout */
   .app{min-height:100vh;display:flex;flex-direction:column}
-  .topbar{
-    display:flex;align-items:center;justify-content:space-between;
-    padding:18px 28px;border-bottom:1px solid rgba(255,255,255,0.03);
-    backdrop-filter: blur(6px);
-    background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+  .topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.75rem 1.5rem;
   }
+  
+  .nav-quote {
+    flex: 1;
+    font-size: larger;
+    text-align: center;
+  }
+  
+  .nav-quote p {
+    font-style: italic;
+    font-weight: bold;
+    font-size: 1rem;
+    color: var(--muted); /* light blue or muted tone */
+    margin: 0;
+  }
+  .navbar .nav-link {
+    padding-left: 4px;   /* reduce this value */
+    padding-right: 4px;  /* reduce this value */
+}
+  
   .brand{display:flex;align-items:center;gap:12px}
   .logo{width:46px;height:46px;border-radius:10px;background:linear-gradient(135deg,var(--accent),var(--accent-2));display:flex;align-items:center;justify-content:center;font-size:20px;box-shadow:var(--soft-shadow);color:#021018}
   .brand-text .title{font-weight:600;font-size:18px}
@@ -66,7 +85,29 @@
     border:1px solid var(--glass-border);
     padding:18px;border-radius:12px;box-shadow:0 6px 18px rgba(2,6,23,0.6);min-width:220px;flex:1;
   }
-  .card-head{font-size:13px;color:var(--muted);margin-bottom:8px}
+  .card-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .card-head h4 {
+    margin: 0;
+  }
+  .btn.account a {
+    display: inline-block;
+    background-color: lightblue;
+    color: black;
+    font-size: 1rem;
+    font-weight: bold;
+    text-decoration: none;
+    padding: 1px 8px;
+    border-radius: 6px;
+    transition: 0.2s ease-in-out;
+  }
+
+  .btn.account a:hover {
+    background-color: #a7d8f5; /* slightly darker on hover */
+  }  
   .card-value{font-size:20px;font-weight:700}
   .card-meta{font-size:12px;color:var(--muted);margin-top:8px}
   
@@ -134,7 +175,8 @@
 .auth-links .login,
 .auth-links .register,
 .auth-links .username,
-.auth-links .logout 
+.auth-links .logout,
+.auth-links .dashboard 
  {
   cursor: pointer;
   color: #e2f6ff;
@@ -146,7 +188,8 @@
 .auth-links .login:hover,
 .auth-links .register:hover 
 .auth-links .username:hover,
-.auth-links .logout:hover{
+.auth-links .logout:hover,
+.auth-links .dashboard:hover{
   color: #a7b4c1;
 }
 
@@ -236,7 +279,7 @@
   display: flex;
   flex-direction: column;
   gap: 24px;
-  padding: 20px;
+  padding: 20px 20px 5px 20px;
 }
 
 /* Section headers with title + button on right */
@@ -385,4 +428,117 @@
 
 .back a:hover .back-icon path {
   stroke: #96fff5;            /* hover effect for arrow */
+}
+
+.flash-message {
+  padding: 8px 12px;
+  margin: 5px 0;
+  border-radius: 4px;
+  font-weight: 500;
+  font-size: 14px;
+}
+
+/* Warning style: light red background, solid red border */
+.flash-message.warning {
+  background-color: #ffcccc;  /* light red */
+  color: #a80000;             /* dark red text for contrast */
+  border: 1px solid #ff0000;  /* solid red border */
+}
+
+.transactions-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.transaction-card {
+  width: 100%;
+  padding: 1rem 1.5rem;
+  border-radius: 10px;
+  border: 0.5px solid rgb(94, 93, 93);
+  background: #1e1e1e; /* dark theme feel */
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.transaction-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.25);
+}
+
+.tx-main {
+  display: flex;
+  justify-content: space-between;
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+
+.tx-amount {
+  font-weight: bold;
+}
+
+.tx-meta {
+  margin-top: 0.5rem;
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+.transaction-card.income .tx-amount {
+  color: #4caf50; /* green */
+}
+
+.transaction-card.expense .tx-amount {
+  color: #f44336; /* red */
+}
+
+.pagination-container {
+  display: flex;
+  justify-content: space-between; /* spreads left and right */
+  align-items: center;
+  padding: 0px 50px 0px 50px;
+  margin: 20px 0;
+}
+
+.go-back a {
+  text-decoration: none;
+  color: #92fcfc;
+  font-weight: bold;
+}
+
+.pagination {
+  flex-grow: 1;
+  text-align: center; /* centers pagination in remaining space */
+}
+
+.pagination a, .pagination span {
+  margin: 0 5px;
+  text-decoration: none;
+  color: white;
+}
+
+.pagination .active {
+  font-weight: bold;
+  color: #00aced;
+}
+
+.container-for-new {
+  display: flex;
+  align-items: center;
+  justify-content: center; /* default center */
+  position: relative;
+}
+
+.go-back {
+  position: absolute;
+  left: 0;
+  margin-left: 20px;
+  cursor: pointer;
+}
+
+.dashboard-title {
+  flex: 1;
+  text-align: center;
+  margin: 0;
+  padding-bottom: 10px;
 }
